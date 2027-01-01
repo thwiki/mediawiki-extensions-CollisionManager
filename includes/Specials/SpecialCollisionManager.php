@@ -28,9 +28,13 @@ class SpecialCollisionManager extends QueryPage
 		CollisionStore $collisionStore,
 		RedirectLookup $redirectLookup
 	) {
-		parent::__construct('CollisionManager', 'move');
+		parent::__construct('CollisionManager');
 		$this->collisionStore = $collisionStore;
 		$this->redirectLookup = $redirectLookup;
+	}
+
+	public function getRestriction(): string {
+		return 'move';
 	}
 
 	function isIncludable()
